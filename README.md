@@ -300,3 +300,7 @@ from [vscode-lean4].
 [hx-scls]: https://github.com/nikhilr612/hx-scls
 [simple-completion-language-server]: https://github.com/estin/simple-completion-language-server
 [vscode-lean4]: https://github.com/leanprover/vscode-lean4
+
+## License
+
+MIT. See [LICENSE](LICENSE).

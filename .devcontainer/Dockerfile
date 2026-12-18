@@ -26,7 +26,8 @@ RUN cargo install --locked --root /out --git ${SCLS_REPO} --rev ${SCLS_REV}
 FROM mcr.microsoft.com/devcontainers/base:bookworm
 
 LABEL org.opencontainers.image.source="https://github.com/nikhilr612/leanix" \
-      org.opencontainers.image.description="Lean 4 + Mathlib dev environment: VS Code, Helix + lean-tui, SSH + WezTerm"
+      org.opencontainers.image.description="Lean 4 and Mathlib in a container, ready for VS Code, Codespaces, or Helix over SSH." \
+      org.opencontainers.image.licenses="MIT"
 
 ARG LEAN_VERSION
 ARG TARGETARCH
