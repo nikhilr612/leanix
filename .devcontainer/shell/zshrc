@@ -1,0 +1,13 @@
+# ~/.zshrc in the leanix dev image: oh-my-zsh like the host setup.
+zstyle ':omz:update' mode disabled
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="robbyrussell"
+plugins=(git)
+source $ZSH/oh-my-zsh.sh
+
+export EDITOR=hx VISUAL=hx
+
+# Lean shortcuts
+alias lb='lake build'
+alias lu='lake update && lake exe cache get'
+alias lg='lazygit'

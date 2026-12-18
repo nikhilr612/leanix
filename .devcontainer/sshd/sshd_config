@@ -1,0 +1,24 @@
+# sshd for the leanix image. Started by leanix-entrypoint as the vscode user,
+# so it can only log in vscode. Keys only.
+Port 2222
+ListenAddress 0.0.0.0
+ListenAddress ::
+HostKey /home/vscode/.local/state/leanix-sshd/ssh_host_ed25519_key
+HostKey /home/vscode/.local/state/leanix-sshd/ssh_host_rsa_key
+PidFile /home/vscode/.local/state/leanix-sshd/sshd.pid
+
+AllowUsers vscode
+PermitRootLogin no
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM no
+
+# WezTerm ssh_domains and plain ssh both need these.
+AllowTcpForwarding yes
+AllowStreamLocalForwarding yes
+X11Forwarding no
+PrintMotd no
+AcceptEnv LANG LC_* COLORTERM TERM_PROGRAM TERM_PROGRAM_VERSION
+Subsystem sftp /usr/lib/openssh/sftp-server

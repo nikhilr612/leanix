@@ -1,0 +1,35 @@
+# Helix language config baked into the leanix dev image
+# (~/.config/helix/languages.toml).
+
+# Lean server: `lean-prism serve` runs `lake serve` with the Lean-Prism plugin
+# loaded, which streams goals/proof graphs to `lean-tui` over TCP
+# (ports 9742-9842). For a Lean version lean-prism has no plugin for, it falls
+# back to plain `lake serve`, so diagnostics/hover/goto keep working.
+[language-server.lean-prism]
+command = "lean-prism"
+args = ["serve"]
+
+# Plain Lean server, kept for quick switching: put "lean" instead of
+# "lean-prism" in language-servers below.
+[language-server.lean]
+command = "lake"
+args = ["serve"]
+
+# Unicode input (\to -> →, \N -> ℕ, \a -> α, ...). The table lives in
+# ~/.config/helix/unicode-input/lean.toml, generated from vscode-lean4's
+# abbreviations at image build time.
+[language-server.scls]
+command = "simple-completion-language-server"
+
+[language-server.scls.config]
+feature_words = false
+feature_snippets = false
+feature_unicode_input = true
+feature_paths = false
+# `\N` offers ℕ but not the `\n` entries (hx-scls fork).
+unicode_input_case_sensitive = true
+
+[[language]]
+name = "lean"
+language-servers = ["lean-prism", "scls"]
+indent = { tab-width = 2, unit = "  " }

@@ -1,0 +1,36 @@
+# Helix config baked into the leanix dev image (~/.config/helix/config.toml).
+# Theme and cursor shapes follow the host config.
+theme = "catppuccin_macchiato"
+
+[editor]
+line-number = "relative"
+bufferline = "multiple"
+true-color = true
+# Show the completion menu quickly and from the first typed character, so
+# `\a` already offers α, `\to` offers →, ...
+completion-timeout = 5
+completion-trigger-len = 1
+idle-timeout = 50
+
+[editor.lsp]
+display-messages = true
+# lean-prism reports "serving with <plugin>" / plugin builds as LSP progress.
+display-progress-messages = true
+display-inlay-hints = true
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "bar"
+
+[editor.soft-wrap]
+enable = true
+
+[keys.normal]
+# lean-tui only refreshes on hover / highlight / completion requests. These
+# make "show me the goal here" one key, in normal mode.
+"C-g" = "hover"          # same as `space k`: refresh lean-tui + popup
+# Restart the Lean server (e.g. after `lake update` or editing lakefile.toml).
+"C-r" = ":lsp-restart"
+
+[keys.insert]
+"C-g" = "hover"

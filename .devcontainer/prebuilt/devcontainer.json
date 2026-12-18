@@ -1,0 +1,61 @@
+// Same environment as ../devcontainer.json, but pulls the prebuilt image
+// from ghcr.io instead of building it (about 1.6 GB download vs ~15 min
+// build). The image is private: `docker login ghcr.io` (or
+// `gh auth token | podman login ghcr.io -u nikhilr612 --password-stdin`)
+// first. Rebuild and push it after changing the Dockerfile; see ../../README.md.
+{
+  "name": "leanix (Lean 4, prebuilt image)",
+  "image": "ghcr.io/nikhilr612/leanix-dev:4.37.0",
+  "remoteUser": "vscode",
+  "containerUser": "vscode",
+
+  // The image has gh, just and an OpenSSH server built in (no features, so
+  // the image works the same under plain `docker run`). Keep its entrypoint:
+  // it starts sshd on port 2222.
+  "overrideCommand": false,
+
+  // Local Docker/Podman only (ignored by Codespaces): publish sshd on the
+  // host's loopback. Change the host port if you run several of these.
+  "appPort": ["127.0.0.1:2222:2222"],
+
+  "containerEnv": {
+    // Your public key, so you can ssh in when running locally (sshd accepts
+    // keys only). export LEANIX_SSH_PUBKEY="$(cat ~/.ssh/id_ed25519.pub)"
+    // before starting the container.
+    "LEANIX_SSH_PUBKEY": "${localEnv:LEANIX_SSH_PUBKEY}"
+  },
+
+  // Mathlib's .olean cache is ~5 GB unpacked, and Lean likes RAM.
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
+
+  // onCreate runs once and is captured by Codespaces prebuilds, so the
+  // Mathlib download happens before you open the codespace.
+  "onCreateCommand": "bash .devcontainer/on-create.sh",
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "waitFor": "onCreateCommand",
+
+  // lean-prism opens one TCP port per Lean file worker (9742-9842) for
+  // lean-tui inside the container. Don't let VS Code offer to forward them.
+  "portsAttributes": {
+    "9742-9842": { "onAutoForward": "ignore" },
+    "2222": { "label": "sshd", "onAutoForward": "silent" }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["leanprover.lean4"],
+      "settings": {
+        "editor.fontLigatures": true,
+        "lean4.alwaysAskBeforeInstallingLeanVersions": false,
+        "terminal.integrated.defaultProfile.linux": "zsh"
+      }
+    },
+    "codespaces": {
+      "openFiles": ["README.md", "Leanix/Basic.lean"]
+    }
+  }
+}
